@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex Explorer - Comparador</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>PokéDex Explorer</span>
+      </a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a class="nav-link" href="index.html" data-testid="nav-home">Inicio</a>
+        <a class="nav-link" href="favorites.html" data-testid="nav-favorites">
+          Favoritos <span class="nav-badge" data-testid="nav-favorites-count">0</span>
+        </a>
+        <a class="nav-link active" href="compare.html" data-testid="nav-compare">Comparador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>Comparador de Pokémon</h1>
+      <p>Ingresa dos Pokémon para comparar sus estadísticas base obtenidas desde PokéAPI.</p>
+    </section>
+
+    <form class="compare-form" data-testid="compare-form">
+      <div class="form-field">
+        <label for="pokemon1-input">Primer Pokémon</label>
+        <input
+          id="pokemon1-input"
+          type="text"
+          class="input"
+          placeholder="Ej. pikachu"
+          data-testid="pokemon1-input"
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="pokemon2-input">Segundo Pokémon</label>
+        <input
+          id="pokemon2-input"
+          type="text"
+          class="input"
+          placeholder="Ej. charizard"
+          data-testid="pokemon2-input"
+        />
+      </div>
+
+      <button type="submit" class="btn btn-primary" data-testid="compare-submit">Comparar</button>
+    </form>
+
+    <div class="alert-error hidden" role="alert" data-testid="compare-error"></div>
+    <div class="loader hidden" data-testid="compare-loader">Consultando estadísticas en PokéAPI...</div>
+
+    <section class="hidden" data-testid="compare-results">
+      <div class="winner-banner" data-testid="compare-winner"></div>
+      <div class="compare-grid">
+        <article class="compare-card" data-testid="compare-card-1"></article>
+        <article class="compare-card" data-testid="compare-card-2"></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    PokéDex Explorer · Práctica 5.1 · Datos provistos por PokéAPI (pokeapi.co)
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/compare.js"></script>
+</body>
+</html>

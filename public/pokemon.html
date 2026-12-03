@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex Explorer - Detalle de Pokémon</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>PokéDex Explorer</span>
+      </a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a class="nav-link" href="index.html" data-testid="nav-home">Inicio</a>
+        <a class="nav-link" href="favorites.html" data-testid="nav-favorites">
+          Favoritos <span class="nav-badge" data-testid="nav-favorites-count">0</span>
+        </a>
+        <a class="nav-link" href="compare.html" data-testid="nav-compare">Comparador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar-row">
+      <a class="btn btn-outline" href="index.html" data-testid="back-home-link">← Volver al catálogo</a>
+    </div>
+
+    <div class="loader hidden" data-testid="detail-loader">Cargando ficha del Pokémon...</div>
+    <div class="alert-error hidden" role="alert" data-testid="detail-error"></div>
+
+    <article class="detail-card hidden" data-testid="pokemon-detail">
+      <div class="detail-top">
+        <div class="detail-artwork">
+          <img src="" alt="Imagen del Pokémon" data-testid="detail-image" />
+        </div>
+
+        <div>
+          <div class="detail-header">
+            <h1 data-testid="detail-name">Pokémon</h1>
+            <span class="detail-id" data-testid="detail-id">#000</span>
+          </div>
+
+          <div class="types-list" data-testid="detail-types" style="justify-content: flex-start;"></div>
+
+          <p class="detail-description" data-testid="detail-description"></p>
+
+          <div class="detail-meta">
+            <div class="meta-box">
+              <span class="meta-label">Altura</span>
+              <span class="meta-value" data-testid="detail-height">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Peso</span>
+              <span class="meta-value" data-testid="detail-weight">-</span>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">Experiencia base</span>
+              <span class="meta-value" data-testid="detail-exp">-</span>
+            </div>
+          </div>
+
+          <div class="detail-abilities">
+            <h3>Habilidades</h3>
+            <div class="ability-tags" data-testid="detail-abilities"></div>
+          </div>
+
+          <div class="detail-actions">
+            <button type="button" class="btn btn-outline btn-fav" data-testid="detail-fav-btn">
+              ☆ Agregar a favoritos
+            </button>
+            <a class="btn btn-secondary" href="compare.html" data-testid="detail-compare-link">
+              Comparar este Pokémon
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <section class="stats-section">
+        <h3>Estadísticas base</h3>
+        <div data-testid="detail-stats"></div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    PokéDex Explorer · Práctica 5.1 · Datos provistos por PokéAPI (pokeapi.co)
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/pokemon.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex Explorer - Favoritos</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>PokéDex Explorer</span>
+      </a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a class="nav-link" href="index.html" data-testid="nav-home">Inicio</a>
+        <a class="nav-link active" href="favorites.html" data-testid="nav-favorites">
+          Favoritos <span class="nav-badge" data-testid="nav-favorites-count">0</span>
+        </a>
+        <a class="nav-link" href="compare.html" data-testid="nav-compare">Comparador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>Mis Pokémon Favoritos</h1>
+      <p>Administra tu equipo guardado localmente en el navegador.</p>
+    </section>
+
+    <div class="toolbar-row">
+      <p data-testid="favorites-count-text">Tienes 0 Pokémon guardados en favoritos.</p>
+      <button type="button" class="btn btn-danger hidden" data-testid="clear-favorites-btn">
+        Vaciar favoritos
+      </button>
+    </div>
+
+    <section class="empty-state hidden" data-testid="empty-favorites">
+      <h2>Aún no tienes Pokémon favoritos</h2>
+      <p>Explora el catálogo y presiona el botón de favorito para guardar tus Pokémon preferidos.</p>
+      <a class="btn btn-primary" href="index.html">Explorar Pokémon</a>
+    </section>
+
+    <section class="pokemon-grid" data-testid="favorites-grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    PokéDex Explorer · Práctica 5.1 · Datos provistos por PokéAPI (pokeapi.co)
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/favorites.js"></script>
+</body>
+</html>

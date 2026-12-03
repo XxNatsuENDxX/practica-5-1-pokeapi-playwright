@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéDex Explorer - Inicio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-ball" aria-hidden="true"></span>
+        <span>PokéDex Explorer</span>
+      </a>
+      <nav class="nav-links" aria-label="Menú principal">
+        <a class="nav-link active" href="index.html" data-testid="nav-home">Inicio</a>
+        <a class="nav-link" href="favorites.html" data-testid="nav-favorites">
+          Favoritos <span class="nav-badge" data-testid="nav-favorites-count">0</span>
+        </a>
+        <a class="nav-link" href="compare.html" data-testid="nav-compare">Comparador</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>Explorador PokéDex</h1>
+      <p>Consulta información en tiempo real desde PokéAPI, filtra por tipo y guarda tus Pokémon favoritos.</p>
+    </section>
+
+    <section class="controls-panel" aria-label="Búsqueda y filtros">
+      <form class="search-form" data-testid="search-form">
+        <input
+          type="text"
+          class="input"
+          placeholder="Buscar por nombre o número (ej. pikachu o 25)"
+          aria-label="Buscar Pokémon"
+          data-testid="search-input"
+        />
+        <button type="submit" class="btn btn-primary" data-testid="search-submit">Buscar</button>
+        <button type="button" class="btn btn-outline" data-testid="search-clear">Limpiar</button>
+      </form>
+
+      <div class="filter-group">
+        <label for="type-filter">Tipo:</label>
+        <select id="type-filter" class="select" data-testid="type-filter">
+          <option value="all">Todos los tipos</option>
+          <option value="fire">Fuego (Fire)</option>
+          <option value="water">Agua (Water)</option>
+          <option value="grass">Planta (Grass)</option>
+          <option value="electric">Eléctrico (Electric)</option>
+          <option value="psychic">Psíquico (Psychic)</option>
+          <option value="dragon">Dragón (Dragon)</option>
+          <option value="normal">Normal</option>
+          <option value="fighting">Lucha (Fighting)</option>
+          <option value="ghost">Fantasma (Ghost)</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="alert-error hidden" role="alert" data-testid="error-message"></div>
+    <div class="loader hidden" data-testid="loader">Cargando Pokémon desde PokéAPI...</div>
+
+    <section class="pokemon-grid" data-testid="pokemon-grid" aria-live="polite"></section>
+
+    <nav class="pagination hidden" aria-label="Paginación" data-testid="pagination">
+      <button type="button" class="btn btn-outline" data-testid="prev-page">← Anterior</button>
+      <span class="page-indicator" data-testid="page-indicator">Página 1</span>
+      <button type="button" class="btn btn-outline" data-testid="next-page">Siguiente →</button>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    PokéDex Explorer · Práctica 5.1 · Datos provistos por PokéAPI (pokeapi.co)
+  </footer>
+
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/index.js"></script>
+</body>
+</html>

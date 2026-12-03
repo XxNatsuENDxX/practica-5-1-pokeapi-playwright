@@ -1,0 +1,25 @@
+{
+  "name": "practica-5-1-pokeapi-playwright",
+  "version": "1.0.0",
+  "description": "Aplicación web PokéDex con pruebas automatizadas de UI y API usando Playwright y PokéAPI",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api",
+    "test:headed": "playwright test --headed",
+    "report": "playwright show-report"
+  },
+  "keywords": [
+    "playwright",
+    "pokeapi",
+    "testing",
+    "automation",
+    "pokedex"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
+}
